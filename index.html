@@ -25,8 +25,63 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0E
 .seg button[aria-pressed=true]{background:#2DB3BC;color:#0F1B69}
 main{display:flex;justify-content:center;min-height:0;min-width:0}
 iframe{border:0;width:100%;height:100%;background:#fff}
-main.cel{padding:16px 0}
-main.cel iframe{width:390px;border-radius:28px;box-shadow:0 0 0 10px #1c2233}
+main.cel{padding:16px;align-items:center}
+/* Moldura de iPhone 17 (só CSS + SVG), usada no visualizador e no protótipo do quadro de telas.
+   Medidas (pt = px CSS):
+   - tela 402x874 e escala 3x (Apple, especificações do iPhone 17: 2622x1206 a 460 ppi);
+   - cantos da tela com raio de 62 (_displayCornerRadius do 16 Pro, 17, 17 Pro e Air);
+   - Dynamic Island de 125x37, a 14 do topo;
+   - áreas seguras: 62 em cima (barra de status) e 34 embaixo (indicador de home).
+   A página fica entre as áreas seguras (402x778), como no Safari: nada fica atrás da ilha nem do indicador.
+   Borda do aparelho: 15 de cada lado (71,5 mm de largura total contra 66,6 mm de tela).
+
+   Estrutura:
+     .iph-escala[.iph-on] > .iph > (.iph-btn x5) + .iph-tela > .iph-status + iframe + .iph-home
+   Sem .iph-on, ou em telas de até 800 px, as camadas somem (display: contents) e o iframe ocupa tudo. */
+.iph-escala, .iph, .iph-tela { display: contents; }
+.iph-btn, .iph-status, .iph-home { display: none; }
+
+@media (min-width: 801px) {
+  .iph-on.iph-escala { display: block; position: relative; flex: none; }
+  .iph-on .iph {
+    display: block; position: absolute; left: 4px; top: 0; width: 432px; height: 904px;
+    transform-origin: -4px 0; padding: 15px; border-radius: 77px;
+    background: #08090b;
+    box-shadow:
+      inset 0 0 0 1px #5d626c,          /* aresta do alumínio */
+      inset 0 0 0 4px #2a2d33,          /* aro */
+      inset 0 0 0 5px #000,
+      0 0 0 1px rgba(0,0,0,.6),
+      0 40px 90px rgba(0,0,0,.55);
+  }
+  .iph-on .iph-btn { display: block; position: absolute; width: 4px; border-radius: 2px;
+    background: linear-gradient(90deg, #1b1d21, #4a4e57 60%, #2a2d33); }
+  .iph-on .iph-btn.e { left: -3px; }
+  .iph-on .iph-btn.d { right: -3px; }
+  .iph-on .iph-btn.acao { top: 176px; height: 34px; }
+  .iph-on .iph-btn.vol1 { top: 246px; height: 62px; }
+  .iph-on .iph-btn.vol2 { top: 324px; height: 62px; }
+  .iph-on .iph-btn.lado { top: 266px; height: 100px; }
+  .iph-on .iph-btn.cam { top: 548px; height: 52px; border-radius: 1px; }
+
+  .iph-on .iph-tela {
+    display: flex; flex-direction: column; position: relative; width: 402px; height: 874px;
+    border-radius: 62px; overflow: hidden; isolation: isolate;
+    background: var(--iph-topo, #fff);
+  }
+  .iph-on .iph-status { display: block; position: relative; flex: none; height: 62px;
+    color: var(--iph-tinta, #000); }
+  .iph-status svg { position: absolute; inset: 0; width: 402px; height: 62px; }
+  .iph-status .hora { font: 600 17px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; letter-spacing: -.2px; fill: currentColor; }
+  .iph-ilha { fill: #000; }
+  .iph-on .iph-tela iframe { display: block; flex: none; width: 402px; height: 778px; border: 0;
+    border-radius: 0; box-shadow: none; background: #fff; }
+  .iph-on .iph-home { display: block; position: relative; flex: none; height: 34px;
+    background: var(--iph-base, #fff); }
+  .iph-home i { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px;
+    border-radius: 3px; background: var(--iph-traco, #000); }
+}
+
 #menu-btn{display:none}
 @media (max-width:800px){
   body{grid-template-columns:1fr}
@@ -35,12 +90,13 @@ main.cel iframe{width:390px;border-radius:28px;box-shadow:0 0 0 10px #1c2233}
   #menu-btn{display:block;font:600 14px Figtree,sans-serif;border:0;border-radius:999px;padding:7px 13px;background:#FFBE00;color:#0F1B69}
   .seg,#abrir{display:none}
   #desc{font-size:13px}
+  main.cel{padding:0}
 }
 </style></head><body>
 <aside>
   <h1>Care Saúde Animal<small>Páginas para visualização · dados fictícios</small></h1>
   <p class="g">Landing pages</p><button data-i="0">Atual · aprovada</button><button data-i="1">A · Preço</button><button data-i="2">B · Emocional</button><button data-i="3">C · Quiz</button><button data-i="4">D · Confiança</button><button data-i="5">E · Curta</button><p class="g">Site e serviços</p><button data-i="6">Site anterior</button><button data-i="7">Contratação</button><button data-i="8">Rede credenciada</button><p class="g">App do cliente</p><button data-i="9">App (v3)</button><button data-i="10">Quadro de telas</button>
-  <p class="rodape">Octor · 13/12/2026</p>
+  <p class="rodape">Octor · 14/12/2026</p>
 </aside>
 <header>
   <button id="menu-btn">Páginas</button>
@@ -48,13 +104,112 @@ main.cel iframe{width:390px;border-radius:28px;box-shadow:0 0 0 10px #1c2233}
   <div class="seg"><button data-d="desk">Computador</button><button data-d="cel">Celular</button></div>
   <a id="abrir" target="_blank" rel="noopener">Abrir sozinha ↗</a>
 </header>
-<main id="palco"><iframe id="pg" title="Página da Care"></iframe></main>
+<main id="palco"></main>
 <script>
+/* Moldura de iPhone 17: marcação, ajuste de escala e cor da barra de status. Ver iphone17.css. */
+const IPhone17 = (() => {
+  const W = 440, H = 904;   // aparelho (432x904) + 4 px de cada lado para os botões laterais
+  const STATUS = `<svg viewBox="0 0 402 62" aria-hidden="true">
+    <text class="hora" x="82" y="38.5" text-anchor="middle">9:41</text>
+    <rect class="iph-ilha" x="138.5" y="14" width="125" height="37" rx="18.5"/>
+    <g fill="currentColor" transform="translate(284 26.5)">
+      <rect x="0" y="7.5" width="3" height="4" rx="1"/><rect x="4.7" y="5.3" width="3" height="6.2" rx="1"/>
+      <rect x="9.4" y="2.9" width="3" height="8.6" rx="1"/><rect x="14.1" y=".5" width="3" height="11" rx="1"/>
+    </g>
+    <g transform="translate(306 26.5)">
+      <path fill="currentColor" d="M8 11.6 5.6 9.2a3.4 3.4 0 0 1 4.8 0z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.2" d="M3.9 7.5a5.8 5.8 0 0 1 8.2 0M1.3 4.9a9.5 9.5 0 0 1 13.4 0"/>
+    </g>
+    <g transform="translate(328 26.5)">
+      <rect x=".5" y=".5" width="23" height="11" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+      <rect x="2" y="2" width="20" height="8" rx="2.2" fill="currentColor"/>
+      <path d="M25 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" fill-opacity=".45"/>
+    </g>
+  </svg>`;
+
+  /* marcação em volta de um iframe (string HTML) */
+  function html(iframe) {
+    return `<div class="iph-escala iph-on"><div class="iph">
+      <i class="iph-btn e acao"></i><i class="iph-btn e vol1"></i><i class="iph-btn e vol2"></i>
+      <i class="iph-btn d lado"></i><i class="iph-btn d cam"></i>
+      <div class="iph-tela"><div class="iph-status">${STATUS}</div>${iframe}<div class="iph-home"><i></i></div></div>
+    </div></div>`;
+  }
+
+  /* reduz o aparelho para caber em larg x alt (nunca aumenta) */
+  function caber(escala, larg, alt) {
+    const aparelho = escala.querySelector('.iph');
+    if (!escala.classList.contains('iph-on') || matchMedia('(max-width: 800px)').matches) {
+      escala.style.width = escala.style.height = aparelho.style.transform = '';
+      return;
+    }
+    const s = Math.max(.3, Math.min(1, larg / W, alt / H));
+    escala.style.width = W * s + 'px';
+    escala.style.height = H * s + 'px';
+    aparelho.style.transform = `scale(${s})`;
+  }
+
+  /* cor da barra de status e do rodapé: a cor da página logo abaixo, como o Safari faz */
+  function rgba(c) {
+    const m = (c || '').match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return {r, g, b, a};
+  }
+  function corEm(doc, x, y) {
+    let el = doc.elementFromPoint(x, y);
+    while (el && el.nodeType === 1) {
+      const cs = doc.defaultView.getComputedStyle(el);
+      const c = rgba(cs.backgroundColor);
+      if (c && c.a > .5) return c;
+      if (cs.backgroundImage.includes('gradient')) { const g = rgba(cs.backgroundImage); if (g && g.a > .5) return g; }
+      el = el.parentElement;
+    }
+    return {r: 255, g: 255, b: 255, a: 1};
+  }
+  const css = c => `rgb(${c.r},${c.g},${c.b})`;
+  const escuro = c => (.2126 * c.r + .7152 * c.g + .0722 * c.b) / 255 < .6;
+  function tingir(tela, frame) {
+    try {
+      const w = frame.contentWindow, d = w.document;
+      if (!d || !d.body) return;
+      const topo = corEm(d, w.innerWidth / 2, 1), base = corEm(d, w.innerWidth / 2, w.innerHeight - 1);
+      tela.style.setProperty('--iph-topo', css(topo));
+      tela.style.setProperty('--iph-tinta', escuro(topo) ? '#fff' : '#000');
+      tela.style.setProperty('--iph-base', css(base));
+      tela.style.setProperty('--iph-traco', escuro(base) ? '#fff' : '#000');
+    } catch (e) { /* outra origem (ex.: aberto do disco): fica branco */ }
+  }
+  /* acompanha a página: ao carregar, ao rolar e a cada segundo (rotas de app mudam a cor) */
+  function acompanhar(escala, frame) {
+    const tela = escala.querySelector('.iph-tela');
+    let pedido = 0;
+    const agora = () => { if (escala.classList.contains('iph-on')) tingir(tela, frame); };
+    const logo = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; agora(); }); };
+    frame.addEventListener('load', () => {
+      ['--iph-topo', '--iph-tinta', '--iph-base', '--iph-traco'].forEach(p => tela.style.removeProperty(p));
+      try { frame.contentWindow.addEventListener('scroll', logo, {passive: true, capture: true}); } catch (e) {}
+      agora(); setTimeout(agora, 400);
+    });
+    const id = setInterval(() => { if (!escala.isConnected) clearInterval(id); else agora(); }, 1000);
+    return agora;
+  }
+  return {html, caber, acompanhar, W, H};
+})();
+
 const P = [{"id": "lp", "nome": "Atual · aprovada", "arq": "care-lp.html", "desc": "O modelo aprovado no Figma.", "dev": "desk"}, {"id": "lp-a", "nome": "A · Preço", "arq": "care-lp-a.html", "desc": "Teste A/B: abre com os 5 planos, preços e a escolha da idade.", "dev": "desk"}, {"id": "lp-b", "nome": "B · Emocional", "arq": "care-lp-b.html", "desc": "Teste A/B: conta uma história e traz os depoimentos antes do preço.", "dev": "desk"}, {"id": "lp-c", "nome": "C · Quiz", "arq": "care-lp-c.html", "desc": "Teste A/B: faz perguntas uma por vez e recomenda o plano.", "dev": "desk"}, {"id": "lp-d", "nome": "D · Confiança", "arq": "care-lp-d.html", "desc": "Teste A/B: números da rede, avaliações e dúvidas respondidas.", "dev": "desk"}, {"id": "lp-e", "nome": "E · Curta", "arq": "care-lp-e.html", "desc": "Teste A/B: página enxuta para anúncio no celular, com botão fixo.", "dev": "cel"}, {"id": "site", "nome": "Site anterior", "arq": "care-site.html", "desc": "O site da Care antes da LP aprovada.", "dev": "desk"}, {"id": "site-contratar", "nome": "Contratação", "arq": "care-site.html#contratar", "desc": "Cadastro do pet e do tutor, plano e pagamento (dados fictícios).", "dev": "desk"}, {"id": "rede", "nome": "Rede credenciada", "arq": "care-rede.html", "desc": "Busca da clínica mais perto, com mapa.", "dev": "desk"}, {"id": "app", "nome": "App (v3)", "arq": "care-app.html", "desc": "Protótipo navegável do app do cliente.", "dev": "cel"}, {"id": "quadro-de-telas", "nome": "Quadro de telas", "arq": "quadro-de-telas.html", "desc": "Todas as telas lado a lado (v1 e v2 do Figma).", "dev": "tela"}];
-const frame = document.getElementById('pg'), palco = document.getElementById('palco');
+const palco = document.getElementById('palco');
+palco.innerHTML = IPhone17.html('<iframe id="pg" title="Página da Care"></iframe>');
+const frame = document.getElementById('pg'), escala = palco.querySelector('.iph-escala');
+escala.classList.remove('iph-on');
+const tingir = IPhone17.acompanhar(escala, frame);
+function caber() { IPhone17.caber(escala, palco.clientWidth - 32, palco.clientHeight - 32); }
+addEventListener('resize', caber);
 function aparelho(d) {
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
   palco.classList.toggle('cel', d === 'cel');
+  escala.classList.toggle('iph-on', d === 'cel');
+  caber(); tingir();
 }
 function abrir(i) {
   const p = P[i] || P[0]; i = P.indexOf(p);
