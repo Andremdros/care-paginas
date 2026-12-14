@@ -13,5 +13,6 @@
 - [`care-lp-c.html`](care-lp-c.html): Teste A/B · C: quiz guiado.
 - [`care-lp-d.html`](care-lp-d.html): Teste A/B · D: confiança.
 - [`care-lp-e.html`](care-lp-e.html): Teste A/B · E: curta e direta.
+- [`care-lp-f.html`](care-lp-f.html): Teste A/B · F: castração.
 
 Páginas publicadas pelo `publicacao/publicar.sh`. Não edite aqui: mude os arquivos na pasta do projeto e publique de novo.
