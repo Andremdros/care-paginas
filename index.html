@@ -1,23 +1,76 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><meta name="color-scheme" content="dark">
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Care Saúde Animal · Páginas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0c0d;--card:#16181b;--line:#2a2d31;--ink:#f3f4f6;--muted:#9aa0a8;--green:#2DB3BC}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
-font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-background-image:radial-gradient(#1d2023 1.2px,transparent 1.2px);background-size:24px 24px}
-main{max-width:720px;margin:0 auto;padding:56px 16px}
-.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700}
-h1{font-size:32px;margin:6px 0 6px}p{color:var(--muted);margin:0 0 28px}
-.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;text-decoration:none;color:inherit;
-background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
-.item:hover{border-color:var(--green)}.t{font-weight:600;font-size:18px}
-.m{grid-column:1;color:var(--muted);font-size:13px}.seta{grid-row:1/3;grid-column:2;color:var(--green);font-size:22px}
-</style></head><body><main>
-<div class="k">Care Saúde Animal</div><h1>Care Saúde Animal · Páginas</h1><p>Atualizado em 13/12/2026 17:28.</p>
-<a class="item" href="quadro-de-telas.html"><span class="t">Quadro de telas: site, contratação, rede credenciada e app</span><span class="m">quadro-de-telas.html · 4.9 MB</span><span class="seta">→</span></a>
-<a class="item" href="care-site.html"><span class="t">Site da Care com a contratação</span><span class="m">care-site.html · 5.1 MB</span><span class="seta">→</span></a>
-<a class="item" href="care-rede.html"><span class="t">Rede credenciada: a clínica mais perto</span><span class="m">care-rede.html · 5.1 MB</span><span class="seta">→</span></a>
-<a class="item" href="care-app.html"><span class="t">App do cliente (v3)</span><span class="m">care-app.html · 1.5 MB</span><span class="seta">→</span></a>
-</main></body></html>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Figtree,system-ui,sans-serif;background:#0B0F1A;color:#fff;display:grid;grid-template-columns:232px 1fr;grid-template-rows:auto 1fr}
+aside{grid-row:1/3;background:#0F1B69;padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+h1{font:700 18px Outfit,sans-serif;line-height:1.2;padding:0 8px}
+h1 small{display:block;font:500 12px Figtree,sans-serif;opacity:.65;margin-top:4px}
+.g{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#2DB3BC;font-weight:600;padding:18px 8px 6px}
+aside button{font:500 14px Figtree,sans-serif;text-align:left;border:0;border-radius:10px;padding:9px 10px;cursor:pointer;background:none;color:#dfe4ff}
+aside button:hover{background:rgba(255,255,255,.08)}
+aside button[aria-current=true]{background:#FFBE00;color:#0F1B69;font-weight:600}
+.rodape{margin-top:auto;padding:18px 8px 0;font-size:12px;opacity:.55}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0E1466;min-height:52px}
+#desc{flex:1;font-size:14px;color:#cfd6ff}
+#desc b{color:#FFBE00;font-weight:600}
+.seg{display:flex;gap:4px}
+.seg button,#abrir{font:600 13px Figtree,sans-serif;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#2DB3BC;color:#0F1B69}
+main{display:flex;justify-content:center;min-height:0;min-width:0}
+iframe{border:0;width:100%;height:100%;background:#fff}
+main.cel{padding:16px 0}
+main.cel iframe{width:390px;border-radius:28px;box-shadow:0 0 0 10px #1c2233}
+#menu-btn{display:none}
+@media (max-width:800px){
+  body{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:260px;z-index:5;transform:translateX(-100%);transition:transform .2s}
+  body.menu aside{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+  #menu-btn{display:block;font:600 14px Figtree,sans-serif;border:0;border-radius:999px;padding:7px 13px;background:#FFBE00;color:#0F1B69}
+  .seg,#abrir{display:none}
+  #desc{font-size:13px}
+}
+</style></head><body>
+<aside>
+  <h1>Care Saúde Animal<small>Páginas para visualização · dados fictícios</small></h1>
+  <p class="g">Landing pages</p><button data-i="0">Atual · aprovada</button><button data-i="1">A · Preço</button><button data-i="2">B · Emocional</button><button data-i="3">C · Quiz</button><button data-i="4">D · Confiança</button><button data-i="5">E · Curta</button><p class="g">Site e serviços</p><button data-i="6">Site anterior</button><button data-i="7">Contratação</button><button data-i="8">Rede credenciada</button><p class="g">App do cliente</p><button data-i="9">App (v3)</button><button data-i="10">Quadro de telas</button>
+  <p class="rodape">Octor · 13/12/2026</p>
+</aside>
+<header>
+  <button id="menu-btn">Páginas</button>
+  <p id="desc"></p>
+  <div class="seg"><button data-d="desk">Computador</button><button data-d="cel">Celular</button></div>
+  <a id="abrir" target="_blank" rel="noopener">Abrir sozinha ↗</a>
+</header>
+<main id="palco"><iframe id="pg" title="Página da Care"></iframe></main>
+<script>
+const P = [{"id": "lp", "nome": "Atual · aprovada", "arq": "care-lp.html", "desc": "O modelo aprovado no Figma.", "dev": "desk"}, {"id": "lp-a", "nome": "A · Preço", "arq": "care-lp-a.html", "desc": "Teste A/B: abre com os 5 planos, preços e a escolha da idade.", "dev": "desk"}, {"id": "lp-b", "nome": "B · Emocional", "arq": "care-lp-b.html", "desc": "Teste A/B: conta uma história e traz os depoimentos antes do preço.", "dev": "desk"}, {"id": "lp-c", "nome": "C · Quiz", "arq": "care-lp-c.html", "desc": "Teste A/B: faz perguntas uma por vez e recomenda o plano.", "dev": "desk"}, {"id": "lp-d", "nome": "D · Confiança", "arq": "care-lp-d.html", "desc": "Teste A/B: números da rede, avaliações e dúvidas respondidas.", "dev": "desk"}, {"id": "lp-e", "nome": "E · Curta", "arq": "care-lp-e.html", "desc": "Teste A/B: página enxuta para anúncio no celular, com botão fixo.", "dev": "cel"}, {"id": "site", "nome": "Site anterior", "arq": "care-site.html", "desc": "O site da Care antes da LP aprovada.", "dev": "desk"}, {"id": "site-contratar", "nome": "Contratação", "arq": "care-site.html#contratar", "desc": "Cadastro do pet e do tutor, plano e pagamento (dados fictícios).", "dev": "desk"}, {"id": "rede", "nome": "Rede credenciada", "arq": "care-rede.html", "desc": "Busca da clínica mais perto, com mapa.", "dev": "desk"}, {"id": "app", "nome": "App (v3)", "arq": "care-app.html", "desc": "Protótipo navegável do app do cliente.", "dev": "cel"}, {"id": "quadro-de-telas", "nome": "Quadro de telas", "arq": "quadro-de-telas.html", "desc": "Todas as telas lado a lado (v1 e v2 do Figma).", "dev": "tela"}];
+const frame = document.getElementById('pg'), palco = document.getElementById('palco');
+function aparelho(d) {
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
+  palco.classList.toggle('cel', d === 'cel');
+}
+function abrir(i) {
+  const p = P[i] || P[0]; i = P.indexOf(p);
+  document.querySelectorAll('aside button').forEach(b => b.setAttribute('aria-current', +b.dataset.i === i));
+  document.getElementById('desc').innerHTML = '<b>' + p.nome + '</b> · ' + p.desc;
+  document.getElementById('abrir').href = p.arq;
+  document.querySelector('.seg').style.visibility = p.dev === 'tela' ? 'hidden' : '';
+  aparelho(p.dev === 'cel' ? 'cel' : 'desk');
+  frame.src = p.arq;
+  history.replaceState(null, '', '#' + p.id);
+  document.body.classList.remove('menu');
+}
+document.querySelectorAll('aside button').forEach(b => b.onclick = () => abrir(+b.dataset.i));
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => aparelho(b.dataset.d));
+document.getElementById('menu-btn').onclick = e => { e.stopPropagation(); document.body.classList.toggle('menu'); };
+document.addEventListener('click', e => { if (!e.target.closest('aside')) document.body.classList.remove('menu'); });
+const ini = P.findIndex(p => p.id === location.hash.slice(1));
+abrir(ini < 0 ? 0 : ini);
+</script></body></html>
