@@ -165,5 +165,20 @@ for(const k of c.children){const b=k.getBoundingClientRect(),x=Math.abs(b.left+b
 c.setAttribute('data-foco','');for(const k of c.children){best===k?k.setAttribute('data-foco',''):k.removeAttribute('data-foco')}};
 const go=()=>{if(!r)r=requestAnimationFrame(run)};
 addEventListener('scroll',go,true);addEventListener('resize',go);
-new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});go()})()</script></body>
+new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});go()})()</script><script id="ajustes-contagem">(function(){
+var calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(n){return Math.round(n).toLocaleString('pt-BR')}
+function partes(s){var m=s.match(/^(\D*)([\d.]+)(\D*)$/);if(!m)return null;return{pre:m[1],num:parseInt(m[2].replace(/\./g,''),10),suf:m[3]}}
+function anima(el){var tn=el.firstChild,p=el.__ct;var de=p.num===0?100:0,ate=p.num,dur=p.num===0?1100:1600,t0=null;
+ function passo(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);tn.nodeValue=p.pre+fmt(de+(ate-de)*e)+p.suf;if(k<1)requestAnimationFrame(passo)}
+ requestAnimationFrame(passo);setTimeout(function(){tn.nodeValue=p.pre+fmt(ate)+p.suf},dur+120)}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);anima(en.target)}})},{threshold:.5});
+function prepara(){document.querySelectorAll('.lp-stat strong').forEach(function(el){
+ if(el.__ct||calma)return;var tn=el.firstChild;if(!tn||tn.nodeType!==3||el.childNodes.length!==1)return;
+ var p=partes(tn.nodeValue);if(!p)return;el.__ct=p;
+ tn.nodeValue=p.pre+fmt(p.num===0?100:0)+p.suf;io.observe(el)})}
+new MutationObserver(prepara).observe(document.documentElement,{childList:true,subtree:true});
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',prepara):prepara();
+})();</script>
+</body>
 </html>
