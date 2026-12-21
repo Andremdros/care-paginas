@@ -399,7 +399,27 @@ input:not([type=checkbox]):not([type=radio]){text-overflow:ellipsis}input::place
 @media (900px<=width<1200px){.hx-bal{padding:12px 14px}.hx-bal b,.hx-mp{font-size:15px!important}.hx-bal span{font-size:12px}.hx-portes i:nth-child(3){width:28px;height:28px}.hx-b2{right:calc(50% + 16vw)}.hx-b1{max-width:250px}}
 @media (prefers-reduced-motion:reduce){.hx-pets,.hx-bal,.hx-d,.hx-relogio,.hx-mn,.hx-hr,.hx-moeda-topo,.hx-portes i{animation:none}.hx-check svg,.hx-circ path{animation:none;stroke-dashoffset:0}}
 </style>
-  </head>
+  <style id="ck-skeleton-cartao">
+/* Skeleton do cartao: enquanto nao ha dados, os textos viram blocos com brilho */
+@keyframes ck-sk-brilho{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.ck-cart2{--sk-base:#0f1b6912;--sk-luz:#0f1b6926}
+.ck-cart2 .ck-cart2-nome.vz,.ck-cart2 .ck-cart2-sub.vz,.ck-cart2 .ck-cart2-campo b.vz,.ck-cart2 .ck-cart2-vaga{
+ color:transparent!important;-webkit-text-fill-color:transparent;font-size:0!important;line-height:0;user-select:none;
+ background:linear-gradient(90deg,var(--sk-base) 25%,var(--sk-luz) 50%,var(--sk-base) 75%)!important;
+ background-size:200% 100%!important;animation:ck-sk-brilho 1.5s ease-in-out infinite!important}
+.ck-cart2 .ck-cart2-nome.vz{width:68%;height:32px;border-radius:10px;margin-bottom:10px}
+.ck-cart2 .ck-cart2-sub.vz{width:46%;height:14px;border-radius:7px}
+.ck-cart2 .ck-cart2-campo b.vz{display:block;width:40%;height:22px;border-radius:8px;margin-top:6px}
+.ck-cart2 .ck-cart2-vaga{border:0!important}
+@media (width>=900px){
+ .ck-cart2{--sk-base:#ffffff17;--sk-luz:#ffffff38}
+ .ck-cart2 .ck-cart2-nome.vz{height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+ .ck-cart2 .ck-cart2-nome.vz,.ck-cart2 .ck-cart2-sub.vz,.ck-cart2 .ck-cart2-campo b.vz,.ck-cart2 .ck-cart2-vaga{animation:none!important}
+}
+</style>
+</head>
   <body>
     <div id="root"></div>
   <script>(()=>{let r=0;const run=()=>{r=0;const c=document.querySelector('.lp-cards');if(!c)return;
