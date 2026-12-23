@@ -204,7 +204,7 @@ const ANTIGOS={lp:'principal','lp-f':'castracao',site:'principal','site-contrata
 const $=s=>document.querySelector(s),palco=$('#palco'),itens=[...document.querySelectorAll('aside a')];
 palco.innerHTML=IPhone17.html('<iframe id="pg" allow="geolocation; clipboard-write"></iframe>');
 const frame=$('#pg'),escala=palco.querySelector('.iph-escala'),tingir=IPhone17.acompanhar(escala,frame),pequena=matchMedia('(max-width:800px)');
-let modo='desk',atual=-1;
+let modo='desk',atual=-1,pedido=0;
 function caber(){
   const s=frame.style;s.width=s.height=s.transform='';
   if(modo==='cel'||pequena.matches)return IPhone17.caber(escala,palco.clientWidth-32,palco.clientHeight-32);
@@ -219,7 +219,12 @@ function menu(v){document.body.classList.toggle('menu',v);$('#menu-btn').setAttr
 function abrir(){
   let h=location.hash.slice(1);h=ANTIGOS[h]||h;
   const i=Math.max(0,P.findIndex(p=>p.id===h)),p=P[i];menu(false);
-  marcar(i);aparelho(p.dev);frame.contentWindow.location.replace(new URL(p.arq,location.href));
+  marcar(i);aparelho(p.dev);
+  /* pergunta ao site qual e a versao atual da LP, para nao mostrar uma copia antiga guardada no navegador */
+  const vez=++pedido,u=new URL(p.arq,location.href),ir=()=>{if(vez===pedido)frame.contentWindow.location.replace(u)};
+  fetch(u,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout?.(2500)}).then(r=>{
+    const v=r.ok&&(r.headers.get('etag')||r.headers.get('last-modified'));if(v)u.searchParams.set('v',v.replace(/\W/g,''));
+  }).catch(()=>{}).then(ir);
 }
 function marcar(i){
   const p=P[i];atual=i;
