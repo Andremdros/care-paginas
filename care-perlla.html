@@ -513,13 +513,12 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
 .hv .op {display:flex;flex-wrap:wrap;gap:8px}
 .hv .op button {min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy);font:600 16px/1 var(--f-body);cursor:pointer}
 .hv .op button:hover {background:var(--amber)}
-.hv .cx .de-novo,.hv .cx .lk {display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:none!important;box-shadow:none!important;color:var(--txt);font:500 14px/1 var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hv .cx .volta,.hv .cx .lk {display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:none!important;box-shadow:none!important;color:var(--txt);font:500 14px/1 var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hv .fim-cx {display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
 .hv .vl {font-weight:700;white-space:nowrap}
 .hv .vl strong {font:700 38px/1 var(--f-display);letter-spacing:-.05em}
 .hv .vl small {font-size:15px;font-weight:500}
 .hv .fim-cx .btn {width:auto;min-height:50px;padding:0 26px;font-size:18px}
-.hv .lks {display:flex;gap:10px;flex-basis:100%}
 @media (width>=900px) {
   .hv .cx {height:98px}
   .hv .hvScene {width:min(100%,max(648px,120svh - 149px) - max(112px,12cqw) - 44px,720px)}
@@ -546,11 +545,9 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
   .hv .cx form button {width:48px;height:48px}
   .hv .op {display:grid;grid-template-columns:1fr 1fr}
   .hv .op button {min-height:48px;padding:0 6px;font-size:15px}
-  .hv .op .de-novo {justify-content:center}
   .hv .fim-cx {gap:6px 12px}
   .hv .fim-cx {justify-content:space-between}
   .hv .fim-cx .btn {display:inline-flex;flex:1;padding:0 14px}
-  .hv .lks {justify-content:space-between}
 }
 @media (width<360px) {.hv .op button {font-size:14px}.hv .vl strong {font-size:30px}.hv .fim-cx .btn {font-size:16px;padding:0 8px}}
 @media (prefers-reduced-motion:no-preference) {
@@ -560,6 +557,56 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
 }
 @keyframes cxVem {from {opacity:0;transform:translateY(10px)}}
 @keyframes cxPensa {50% {opacity:1;transform:translateY(-3px)}}
+/* chat em 3 etapas */
+.hv .pas {display:none}
+.hv .op button[aria-pressed=true] {background:var(--navy);color:#fff}
+.hv .ac:has(.volta) {display:flex;align-items:center;gap:14px}
+.hv .ac>.op {flex:1}
+.hv .q2 {display:flex;gap:8px}
+.hv .nasc {display:flex;align-items:center;gap:8px;width:300px;height:52px;padding:0 5px 0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}
+.hv .nasc:focus-within {box-shadow:inset 0 0 0 2px var(--navy),0 0 0 4px #2db3bc66}
+.hv .nasc:has([aria-invalid]) {box-shadow:inset 0 0 0 2px #b3261e}
+.hv .nasc span {font-size:15px;color:var(--txt)}
+.hv .cx .nasc input {width:0;font-variant-numeric:tabular-nums}
+.hv .cx .nasc button {flex:none;width:42px;height:42px;min-height:0;padding:0;border:0;box-shadow:none;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center}
+.hv .nasc svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hv .so .er {flex-basis:100%;margin:0;padding-left:6px}
+.hv .er.dica {color:var(--txt);font-weight:500}
+.hv .op:has(.q2) {gap:8px 26px}
+@media (900px<=width<1350px) {.hv .op:has(.q2) {gap:6px 18px}}
+@media (width<900px) {
+  .barra.fora {transform:translateY(120%);visibility:hidden}
+  .hv .cx,.hv .cx:has(.fim-cx) {position:relative;scroll-margin:90px 0 18px;padding-top:13px}
+  .hv .b {text-wrap:pretty}
+  .hv .qq button {letter-spacing:-.025em;padding:0 3px}
+  .hv .pas {display:block;position:absolute;inset:0 4px auto;height:4px;border-radius:4px;background:linear-gradient(var(--amber),var(--amber)) 0/calc(var(--p,1)*100%/3) 100% no-repeat #0f1b6914;transition:background-size .4s}
+  .hv .ac:has(.volta) {display:block}
+  .hv .cx .volta {position:absolute;left:0;top:10px}
+  .hv .b.eu {max-width:calc(100% - 76px)}
+  .hv .op:has(.q2) {display:block}
+  .hv .q2 {display:grid;grid-template-columns:1fr 1fr}
+  .hv .nasc {width:auto;height:54px;margin-top:8px}
+  .hv .cx .nasc button {width:44px;height:44px}
+  .hv .so .er {margin-top:6px;font-size:13.5px}
+  @media (width<360px) {.hv .nasc span {display:none}}
+  .hv .q2 button {font-size:17px}
+  .hv .qq button:last-child {grid-column:1/-1}
+  .hv .fim-cx .lk {flex-basis:100%;justify-content:center}
+}
+/* titulo no celular: numero grande, texto embaixo */
+@media (width<700px) {
+  .hv {padding-top:18px;--n:min(26cqw,13svh,104px)}
+  .hv h1 {display:block;font-size:calc(var(--n)*.36)}
+  .hv .hvLead {margin:0 auto;padding-top:.86em}
+  .hv .hvLead strong {font-size:calc(var(--n));line-height:.8;padding-right:.04em}
+  .hv .hvLead .hvGira,.hv .hvEnd .hvGira {margin-inline:auto}
+  .hv .hvTem {font-size:max(15px,.56em);top:0;left:-2%}
+  .hv .hvEnd {font-size:1em;text-align:center;width:auto}
+  .hv .hvEnd .hvGira {margin-top:.24em}
+  .hv .hvD.sai {left:50%;translate:-50%}
+  .hv .hvBar {margin:0 0 -10px}
+  .hv .hvScene {width:clamp(204px,(100svh - 482px)*1.2,348px);margin-top:0}
+}
 </style>
 <section class="hv c2" id="inicio">
   <div class="hvCopy">
@@ -589,7 +636,7 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
   </figure>
   <div class="hvOffer">
     <p class="hvPrice"><b>Planos</b> a partir de <span class="hvValue">R$ <strong>29,90</strong><small>/mês</small></span></p>
-    <section class="cx" aria-label="Chat para escolher o plano"><div class="log" role="log" aria-live="polite"><div class="b">Oi! Em 1 minuto eu mostro qual plano combina com o seu pet. Como ele se chama?</div></div><div class="ac" tabindex="-1"><form novalidate><img src="data:image/webp;base64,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" width="32" height="32" alt=""><input type="text" placeholder="Nome do pet" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="send" aria-label="Nome do pet"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div class="er" role="alert"></div></div></section>
+    <section class="cx" aria-label="Chat para escolher o plano"><span class="pas" aria-hidden="true"></span><div class="log" role="log" aria-live="polite"><div class="b">Oi! Em 1 minuto eu mostro qual plano combina com o seu pet. Como ele se chama?</div></div><div class="ac" tabindex="-1"><form novalidate><img src="data:image/webp;base64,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" width="32" height="32" alt=""><input type="text" placeholder="Nome do pet" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="send" aria-label="Nome do pet"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div class="er" role="alert"></div></div></section>
   </div>
   <script>(()=>{const h=document.querySelector('.hv'),g=[...h.querySelectorAll('.hvGira')],b=h.querySelector('.hvBar'),B=[...b.children];let k=0;
   const letras=t=>{const d=document.createElement('span');d.className='hvD';[...t].forEach((c,i)=>{const e=document.createElement('i');e.textContent=c;e.style.setProperty('--i',i);d.append(e)});return d};
@@ -600,35 +647,56 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
   B.forEach((e,i)=>e.onclick=()=>{b.classList.remove('anda');vai(i)});
   b.addEventListener('animationend',()=>vai((k+1)%B.length));
   setTimeout(()=>b.classList.add('anda'),1200)})()</script>
-  <script>(()=>{const c=document.querySelector('.cx'),log=c.querySelector('.log'),ac=c.querySelector('.ac'),inicio=ac.innerHTML,oi=log.innerHTML,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  <script>(()=>{const c=document.querySelector('.cx'),log=c.querySelector('.log'),ac=c.querySelector('.ac'),pas=c.querySelector('.pas'),inicio=ac.innerHTML,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
   // precos por idade e indicacao: regras da Care
   const P={fast:['Fast',['29,90','29,90','29,90'],'Tem veterinário online 24h e as vacinas principais.'],
     classico:['Clássico',['79,90','99,90','129,90'],'Tem consultas, urgências, exames, raio X e ultrassom.'],
     plus:['Plus',['139,90','169,90','219,90'],'Tem cirurgias, internação e castração, além de consultas e exames.'],
     premium:['Premium',['189,90','229,90','299,90'],'Tem tudo do Plus, mais ossos, olhos, dentes e fisioterapia.'],
     max:['Max',['249,90','299,90','389,90'],'É o mais completo, com acupuntura, endoscopia e reembolso no exterior.']};
-  let r={},vez=0;
+  const r={},pilha=[];let vez=0;
   const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e};
-  const desce=()=>{c.scrollIntoView({block:'nearest',behavior:calmo?'instant':'smooth'})};
-  const diz=(x,k='b')=>{const e=el('div',k,x);log.append(e);desce();return e};
-  const fala=(x,depois)=>{const v=++vez,d=el('div','b pensa');d.setAttribute('aria-hidden','true');d.append(el('i'),el('i'),el('i'));ac.replaceChildren();log.append(d);desce();
-    setTimeout(()=>{if(v!==vez)return;d.remove();diz(x);depois();desce();ac.focus({preventScroll:true})},calmo?0:650)};
-  const opcoes=(nome,l,f,v2)=>{const g=el('div','op');g.setAttribute('role','group');g.setAttribute('aria-label',nome);
-    l.forEach(([x,v])=>{const b=el('button','',x);b.type='button';b.onclick=()=>{diz(x,'b eu');f(v)};g.append(b)});if(v2)g.append(volta());ac.replaceChildren(g)};
-  const volta=()=>{const b=el('button','de-novo','Recomeçar');b.type='button';b.onclick=()=>{vez++;r={};log.innerHTML=oi;ac.innerHTML=inicio;liga();ac.querySelector('input').focus({preventScroll:true})};return b};
-  const fim=(texto,preco,href,rotulo,fora)=>fala(texto,()=>{const g=el('div','fim-cx'),p=el('p','vl','R$ '),a=el('a','btn navy',rotulo),k=el('a','lk','Carências e limites');
-    p.append(el('strong','',preco),el('small','','/mês'));a.href=href;if(fora){a.target='_blank';a.rel='noopener'}k.href='#duvidas';const l=el('div','lks');l.append(k,volta());g.append(p,a,l);ac.replaceChildren(g)});
-  const plano=q=>{const[n,p,d]=P[q];try{sessionStorage.setItem('care:pet',r.nome)}catch{}
-    fim(`Para ${r.nome}, eu indico o Care ${n}. ${d}`,p[r.idade],document.querySelector('.topo .btn').getAttribute('href').split('#')[0]+`#contratar/${q}/${r.idade}/${r.tipo}`,'Contratar')};
-  const quer=()=>fala(`O que você mais quer para ${r.nome}?`,()=>opcoes('O que você mais quer',[['Vacinas e vet online','fast'],['Consultas e exames','classico'],['Cirurgias e castração','plus'],['Ossos, olhos e dentes','premium'],['O mais completo','max']],plano,1));
-  const idade=()=>fala('E qual é a idade?',()=>opcoes('Idade do pet',[['Até 5 anos',0],['6 a 9 anos',1],['10 a 14 anos',2],['15 ou mais',3]],v=>{r.idade=v;
-    v<3?quer():fim(`Com 15 anos ou mais, o plano para ${r.nome} é o Care Fast. ${P.fast[2]} A contratação é pelo WhatsApp.`,'29,90','https://wa.me/558140034544?text='+encodeURIComponent('Olá! Meu pet tem 15 anos ou mais e quero contratar o Care Fast.'),'Chamar no WhatsApp',1)}));
-  const liga=()=>{const f=ac.querySelector('form'),i=f.querySelector('input'),er=ac.querySelector('.er');
+  const bt=(x,k,f)=>{const b=el('button',k,x);b.type='button';b.onclick=f;return b};
+  const desce=()=>c.scrollIntoView({block:'nearest',behavior:calmo?'instant':'smooth'});
+  const diz=(x,k='b')=>log.append(el('div',k,x));
+  // cada etapa guarda onde a conversa estava, para o Voltar
+  const mostra=foco=>{const n=pilha.length-1;pas.style.setProperty('--p',Math.min(n+1,3));ac.replaceChildren(...pilha[n].tela());if(n)ac.append(bt('Voltar','volta',volta));if(!n)liga();desce();if(foco)ac.focus({preventScroll:true})};
+  const volta=()=>{vez++;pilha.pop();const p=pilha[pilha.length-1];while(log.children.length>p.fica)log.lastChild.remove();mostra(true)};
+  const fala=(x,tela)=>{const v=++vez,d=el('div','b pensa');d.setAttribute('aria-hidden','true');d.append(el('i'),el('i'),el('i'));ac.replaceChildren();log.append(d);
+    setTimeout(()=>{if(v!==vez)return;d.remove();diz(x);pilha.push({fica:log.children.length,tela});mostra(true)},calmo?0:380)};
+  const grupo=(nome,k,l,f,atual)=>{const g=el('div',k);g.setAttribute('role','group');g.setAttribute('aria-label',nome);
+    l.forEach(([x,v,a])=>{const b=bt(x,'',()=>{g.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));f(v)});if(a)b.setAttribute('aria-label',a);b.setAttribute('aria-pressed',v===atual);g.append(b)});return g};
+  const TIPO=[['Cão','cao'],['Gato','gato']];
+  function ncMasc(v){v=String(v).trim();let m=v.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)v=m[3]+m[2]+m[1];v=v.replace(/^(\d)[^\d]/,(a,b)=>"0"+b).replace(/^(\d\d)[^\d]?(\d)[^\d]/,(a,b,c)=>b+"0"+c);let d=v.replace(/\D/g,"");if(/^[4-9]/.test(d))d="0"+d;if(/^\d\d[2-9]/.test(d))d=d.slice(0,2)+"0"+d.slice(2);d=d.slice(0,8);return d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d}
+function ncIdade(s){let m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s||"");if(!m)return{erro:"Digite dia, mês e ano do nascimento."};let D=+m[1],M=+m[2],A=+m[3],d=new Date(A,M-1,D),h=new Date;if(A<1900||d.getFullYear()!==A||d.getMonth()!==M-1||d.getDate()!==D)return{erro:"Essa data não existe. Confira."};if(d>h)return{erro:"Essa data ainda não chegou. Confira o ano."};let n=(h.getFullYear()-A)*12+h.getMonth()-(M-1)-(h.getDate()<D?1:0),a=Math.floor(n/12);if(a>30)return{erro:"Confira o ano do nascimento."};return{anos:a,txt:a>1?a+" anos":a===1?"1 ano":n>1?n+" meses":n===1?"1 mês":"menos de 1 mês",fx:a<6?0:a<10?1:a<15?2:3}}
+function ncLe(nome){try{let[a,b]=(sessionStorage.getItem("care:nasc")||"").split("|");return b&&a.toLowerCase()===String(nome).trim().toLowerCase()&&!ncIdade(b).erro?b:""}catch{return""}}
+function ncGrava(nome,d){try{sessionStorage.setItem("care:nasc",nome.replace(/\|/g,"")+"|"+d)}catch{}}
+  const QUER=[['Vacinas e vet online','fast'],['Consultas e exames','classico'],['Cirurgias e castração','plus'],['Ossos, olhos e dentes','premium'],['O mais completo','max']];
+  const nome=n=>{if(n!==r.nome){delete r.tipo;delete r.nasc}r.nome=n;diz(n,'b eu');fala(`Prazer, ${n}! É cão ou gato, e quando nasceu?`,sobre)};
+  const seta=el('div');seta.innerHTML=inicio;
+  const sobre=()=>{const e=el('div','op so'),c=el('div','nasc'),i=el('input'),b=seta.querySelector('button').cloneNode(true),er=el('p','er'),DICA='Não sabe o dia certo? Use uma data aproximada.';const volt=!!r.nasc;let tipo=r.tipo,foi=0;
+    const avisa=x=>{er.textContent=x||DICA;er.classList.toggle('dica',!x);x?er.setAttribute('role','alert'):er.removeAttribute('role')};
+    const vai=pediu=>{if(foi)return;const x=ncIdade(i.value);if(x.erro){if(pediu||i.value.length===10){avisa(x.erro);i.setAttribute('aria-invalid','true');i.focus()}return}
+      if(!tipo){avisa(pediu?'Escolha cão ou gato.':'Agora escolha cão ou gato.');i.blur();return}
+      foi=1;r.tipo=tipo;r.nasc=i.value;r.idade=x.fx;i.blur();
+      setTimeout(()=>{if(!e.isConnected)return;diz(TIPO.find(o=>o[1]===tipo)[0]+', '+x.txt,'b eu');
+        x.fx<3?fala(`O que você mais quer para ${r.nome}?`,quer):fala(`Com 15 anos ou mais, o plano para ${r.nome} é o Care Fast. ${P.fast[2]} A contratação é pelo WhatsApp.`,()=>fim('29,90','https://wa.me/558140034544?text='+encodeURIComponent('Olá! Meu pet tem 15 anos ou mais e quero contratar o Care Fast.'),'Chamar no WhatsApp',1))},calmo?0:180)};
+    Object.assign(i,{type:'text',inputMode:'numeric',placeholder:'dd/mm/aaaa',maxLength:10,autocomplete:'off',enterKeyHint:'next',value:r.nasc||''});i.setAttribute('aria-label','Data de nascimento do pet');
+    i.oninput=()=>{const v=ncMasc(i.value);if(v!==i.value)i.value=v;i.removeAttribute('aria-invalid');avisa();if(v.length===10)vai()};
+    i.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();vai(1)}};b.type='button';b.onclick=()=>vai(1);b.setAttribute('aria-label','Continuar');
+    // tocar em cao ou gato ja abre o teclado de numeros
+    const g=grupo('Tipo de pet','q2',TIPO,v=>{tipo=v;avisa();i.value.length===10?volt||vai():i.focus()},r.tipo);
+    avisa();c.append(el('span','','Nascimento'),i,b);e.append(g,c,er);return[e]};
+  const quer=()=>{const e=grupo('O que você mais quer','op qq',QUER,q=>{const[n,p,d]=P[q];r.quer=q;try{sessionStorage.setItem('care:pet',r.nome);ncGrava(r.nome,r.nasc)}catch{}
+      diz(QUER.find(x=>x[1]===q)[0],'b eu');fala(`Para ${r.nome}, eu indico o Care ${n}. ${d}`,()=>fim(p[r.idade],document.querySelector('.topo .btn').getAttribute('href').split('#')[0]+`#contratar/${q}/${r.idade}/${r.tipo}`,'Contratar'))},r.quer);return[e]};
+  const fim=(preco,href,rotulo,fora)=>{const g=el('div','fim-cx'),p=el('p','vl','R$ '),a=el('a','btn navy',rotulo),k=el('a','lk','Carências e limites');
+    p.append(el('strong','',preco),el('small','','/mês'));a.href=href;if(fora){a.target='_blank';a.rel='noopener'}k.href='#duvidas';g.append(p,a,k);return[g]};
+  const liga=()=>{const f=ac.querySelector('form'),i=f.querySelector('input'),er=ac.querySelector('.er');i.setAttribute('autocorrect','off');i.spellcheck=false;i.enterKeyHint='next';if(r.nome)i.value=r.nome;
     i.oninput=()=>{er.textContent='';i.removeAttribute('aria-invalid')};
     f.onsubmit=e=>{e.preventDefault();const n=i.value.trim().replace(/\s+/g,' ').replace(/^\p{L}/u,x=>x.toUpperCase());
       if(n.length<2){er.textContent='Escreva o nome do seu pet.';i.setAttribute('aria-invalid','true');i.focus();return}
-      i.blur();r.nome=n;diz(n,'b eu');fala(`Prazer, ${n}! É cão ou gato?`,()=>opcoes('Tipo de pet',[['Cão','cao'],['Gato','gato']],v=>{r.tipo=v;idade()}))}};
-  liga()})()</script>
+      i.blur();nome(n)}};
+  pilha.push({fica:1,tela:()=>{const d=el('div');d.innerHTML=inicio;return[...d.childNodes]}});liga()})()</script>
 </section>
 
 
@@ -709,7 +777,7 @@ $$('[data-todos]').forEach(a=>a.setAttribute('href',com('care-lp-nova.html#contr
 $$('[data-plano]').forEach(a=>a.setAttribute('href',com('care-lp-nova.html#contratar/'+a.dataset.plano,1)));
 const barra=$('.barra');
 // computador: a barra flutuante aparece quando o botao da abertura sai da tela
-new IntersectionObserver(([e])=>barra.classList.toggle('fora',e.isIntersecting),{rootMargin:'-90px 0px 0px'}).observe($('#cta-hero,.cx'));
+new IntersectionObserver(([e])=>barra.classList.toggle('fora',e.isIntersecting),{rootMargin:'-90px 0px 0px'}).observe($('#inicio'));
 // o botao do WhatsApp sai de cena enquanto a foto da Perlla esta na tela
 const v=new Map,io=new IntersectionObserver(es=>{es.forEach(e=>v.set(e.target,e.isIntersecting));document.body.classList.toggle('na-foto',[...v.values()].some(Boolean))});
 [$('#inicio'),$('.fim')].forEach(e=>io.observe(e));
