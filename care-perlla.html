@@ -636,6 +636,37 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
   .hv .hvBar {margin:0 0 -10px}
   .hv .hvScene {width:clamp(204px,(100svh - 482px)*1.2,348px);margin-top:0}
 }
+/* modal do plano indicado, so no computador */
+.hv .cx .ver-ind {display:none}
+@media (width>=900px) {.hv .cx .fim-cx a.lk {display:none}.hv .cx .ver-ind {display:inline;background:none;border:0;padding:0;min-height:0;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--txt);cursor:pointer;box-shadow:none}}
+.ind-on {overflow:hidden;scrollbar-gutter:stable}
+.ind {width:min(960px,92vw);max-width:none;max-height:none;padding:0;border:0;border-radius:36px;background:#fff;color:var(--navy);overflow:visible;margin:auto}
+.ind[open] {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);animation:indA .5s var(--ease) both}
+.ind::backdrop {background:#0f1b69b8;animation:indB .3s both}
+.ind-pet {position:relative;background:var(--amber);border-radius:36px 0 0 36px;min-height:min(500px,78svh)}
+.ind-pet i {position:absolute;left:14%;right:14%;top:13%;bottom:0;border-radius:999px 999px 0 0;background:#fff8ec}
+.ind-pet img {position:absolute;left:50%;bottom:0;translate:-50%;width:92%;height:auto;max-height:104%;object-fit:contain;object-position:50% 100%;animation:indP .7s .12s var(--ease) both}
+.ind-pet.gato {background:var(--teal)}.ind-pet.gato img {width:70%}
+.ind-tx {align-self:center;padding:clamp(28px,5svh,46px) 44px clamp(24px,4svh,36px)}
+.ind h2 {margin:0;padding-right:44px;font:600 clamp(32px,3vw,42px)/1.12 var(--f-display);letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.ind h2 span {display:inline-block;padding:.02em .22em .08em;border-radius:.22em;background:var(--amber);rotate:-2deg;white-space:nowrap}
+.ind-pq {margin-top:14px;font-size:17px;color:var(--txt)}
+.ind-base {margin-top:20px;font-weight:700}
+.ind ul {margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}.ind-base+ul {margin-top:8px}
+.ind li {position:relative;padding-left:28px;font-size:17px;line-height:1.35}
+.ind li:last-child:nth-child(odd) {grid-column:1/-1}
+.ind li::before {content:"";position:absolute;left:3px;top:.28em;width:15px;height:8px;border:solid var(--teal);border-width:0 0 3px 3px;rotate:-45deg}
+.ind-pe {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(18px,3.4svh,30px)}
+.ind .vl {font:600 20px/1 var(--f-display);white-space:nowrap}.ind .vl strong {font-size:54px;font-weight:600;letter-spacing:-.06em}.ind .vl small {font:500 16px/1 var(--f-body)}
+.ind .btn {min-height:60px;padding:0 34px;font-size:19px}
+.ind-nota {margin-top:14px;font-size:14px;color:var(--txt)}
+.ind-ls {display:flex;gap:22px;margin-top:8px;font-size:15px}.ind-ls a {padding:6px 0;text-underline-offset:3px}
+.ind-x {position:absolute;right:18px;top:18px;width:46px;height:46px;border:0;border-radius:50%;background:#eef0f8;color:var(--navy);display:grid;place-items:center;cursor:pointer}.ind-x:hover {background:var(--amber)}
+.ind-x svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@keyframes indA {from {opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes indB {from {opacity:0}}
+@keyframes indP {from {transform:translateY(50px);opacity:0}}
+@media (prefers-reduced-motion:reduce) {.ind,.ind *,.ind::backdrop {animation:none!important}}
 </style>
 <section class="hv c2" id="inicio">
   <div class="hvCopy">
@@ -718,8 +749,25 @@ function ncGrava(nome,d){try{sessionStorage.setItem("care:nasc",nome.replace(/\|
     avisa();c.append(el('span','','Nascimento'),i,b);e.append(g,c,er);return[e]};
   const quer=()=>{const e=grupo('O que você mais quer','op qq',QUER,q=>{const[n,p,d]=P[q];r.quer=q;try{sessionStorage.setItem('care:pet',r.nome);ncGrava(r.nome,r.nasc)}catch{}
       diz(QUER.find(x=>x[1]===q)[0],'b eu');fala(`Para ${r.nome}, eu indico o Care ${n}. ${d}`,()=>fim(p[r.idade],document.querySelector('.topo .btn').getAttribute('href').split('#')[0]+`#contratar/${q}/${r.idade}/${r.tipo}`,'Contratar'))},r.quer);return[e]};
-  const fim=(preco,href,rotulo,fora)=>{const g=el('div','fim-cx'),p=el('p','vl','R$ '),a=el('a','btn navy',rotulo),k=el('a','lk','Carências e limites');
-    p.append(el('strong','',preco),el('small','','/mês'));a.href=href;if(fora){a.target='_blank';a.rel='noopener'}k.href='#duvidas';g.append(p,a,k);return[g]};
+  // computador: o plano indicado abre em um modal
+  const ITENS={fast:['',['Veterinário online 24h','Vacina antirrábica','Vacina polivalente (V4 a V10)']],classico:['Tudo do Fast, mais:',['Consultas e urgências','13 exames de sangue','Raio X, ultrassom e eletro']],plus:['Tudo do Clássico, mais:',['Cirurgias','Internação','Castração','Especialistas']],premium:['Tudo do Plus, mais:',['Ossos e olhos','Limpeza de tártaro','Fisioterapia']],max:['Tudo do Premium, mais:',['Acupuntura','Endoscopia','Reembolso no exterior']]};
+  const largo=matchMedia('(width>=900px)'),dlg=el('dialog','ind');dlg.setAttribute('aria-labelledby','ind-t');document.body.append(dlg);
+  const fecha=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)fecha()});dlg.addEventListener('close',()=>{document.documentElement.classList.remove('ind-on')});largo.addEventListener('change',()=>{if(!largo.matches&&dlg.open)fecha()});
+  const modal=(q,preco,href,rotulo,fora)=>{const [n]=P[q],[base,itens]=ITENS[q],foto=document.querySelector(r.tipo==='gato'?'.arcos .a1 img':'.arcos .a2 img');
+    const lado=el('div','ind-pet '+r.tipo),im=el('img');im.src=foto.src;im.alt='';lado.append(el('i'),im);
+    const x=bt('','ind-x',fecha);x.setAttribute('aria-label','Fechar');x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    const h=el('h2','',(fora?'O plano para ':'O melhor plano para ')+r.nome+' é o ');h.id='ind-t';h.append(el('span','','Care '+n));
+    const pq=el('p','ind-pq',(r.tipo==='gato'?'Gato':'Cão')+', '+ncIdade(r.nasc).txt+(fora?'. Com 15 anos ou mais, a contratação é pelo WhatsApp.':'. Você quer: '+QUER.find(o=>o[1]===q)[0].toLowerCase()+'.'));
+    const ul=el('ul');itens.forEach(i=>ul.append(el('li','',i)));
+    const v=el('p','vl','R$ ');v.append(el('strong','',preco),el('small','','/mês'));
+    const a=el('a','btn navy',rotulo);a.href=href;if(fora){a.target='_blank';a.rel='noopener'}
+    const pe=el('div','ind-pe');pe.append(v,a);
+    const ls=el('p','ind-ls');[['Carências e limites','#duvidas'],['Ver todos os planos','#planos']].forEach(([y,u])=>{const l=el('a','',y);l.href=u;l.onclick=fecha;ls.append(l)});
+    const tx=el('div','ind-tx');tx.append(h,pq);if(base)tx.append(el('p','ind-base',base));tx.append(ul,pe,el('p','ind-nota','Sem coparticipação. A adesão custa uma mensalidade.'),ls);
+    dlg.replaceChildren(lado,tx,x);document.documentElement.classList.add('ind-on');dlg.showModal();a.focus({preventScroll:true})};
+  const fim=(preco,href,rotulo,fora)=>{const q=fora?'fast':r.quer,abre=()=>modal(q,preco,href,rotulo,fora);const g=el('div','fim-cx'),p=el('p','vl','R$ '),a=el('a','btn navy',rotulo),k=el('a','lk','Carências e limites');
+    p.append(el('strong','',preco),el('small','','/mês'));a.href=href;if(fora){a.target='_blank';a.rel='noopener'}k.href='#duvidas';const de=bt('Ver o plano','lk ver-ind',abre);g.append(p,a,de,k);setTimeout(()=>{if(g.isConnected&&largo.matches&&!dlg.open)abre()},calmo?0:450);return[g]};
   const liga=()=>{const f=ac.querySelector('form'),i=f.querySelector('input'),er=ac.querySelector('.er');i.setAttribute('autocorrect','off');i.spellcheck=false;i.enterKeyHint='next';if(r.nome)i.value=r.nome;
     i.oninput=()=>{er.textContent='';i.removeAttribute('aria-invalid')};
     f.onsubmit=e=>{e.preventDefault();const n=i.value.trim().replace(/\s+/g,' ').replace(/^\p{L}/u,x=>x.toUpperCase());
