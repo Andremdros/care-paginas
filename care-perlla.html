@@ -432,7 +432,6 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
 .hv .hvBrush {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* pontas do cabelo, por cima do pino */
 .hv .hvFios {clip-path:polygon(0 56%,21% 56%,23.5% 66%,26% 71%,27.8% 75%,31.3% 79%,31.3% 100%,0 100%);-webkit-mask:linear-gradient(#000 86%,#0000) top/100% 120% no-repeat;mask:linear-gradient(#000 86%,#0000) top/100% 120% no-repeat}
-.hv .hvRuas {position:absolute;z-index:-1;inset:0;width:100%;height:100%}
 .hv {position:relative}
 .hv .hvCar {position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:6px;margin-left:1.4cqw;padding-left:.8cqw;border-left:1px solid #0f1b6924}
 .hv .hvCar ul {flex:1;min-width:0;display:flex;gap:8px;margin:0;padding:0;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0000)}
@@ -466,7 +465,6 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
   .hv .hvA {--t:.95s;--f:3.3s}
   .hv .hvB {--t:1.2s;--f:2.9s}
   .hv .hvD {--t:1.45s;--f:3.6s}
-  .hv .hvRuas {animation:hvPasseia 24s ease-in-out infinite alternate}
   .hv .hvCruz {animation:hvSurge .6s ease 2.3s both}
 }
 @keyframes hvChega {from {transform:scale(.55);opacity:0}}
@@ -475,19 +473,12 @@ body.na-foto .wpp{opacity:0;visibility:hidden}
 @keyframes hvRisco {from {stroke-dashoffset:1}}
 @keyframes hvNasce {from {translate:0 340%;opacity:0} 35% {opacity:1}}
 @keyframes hvFlutua {to {translate:0 -13%}}
-@keyframes hvPasseia {to {transform:translate(-2%,-1.500%) scale(1.050)}}
 @keyframes hvSurge {from {opacity:0}}
 @media (prefers-reduced-motion:reduce) {
   .hv .btn,.hv .btn:hover {transition:none;transform:none}
 }
 </style>
 <section class="hv" id="inicio">
-  <svg class="hvRuas" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path fill="#d9f1ef" d="M0 560C170 500 250 610 420 570S650 640 700 760H0Z"/>
-    <path fill="#e4f3dc" d="M1010 0h270l46 150-190 62-150-74Z"/><path fill="#fdebc0" d="M60 70l190-36 34 128-176 44ZM452 30l164 26-18 118-170-20ZM742 430l150-44 52 132-160 54ZM1150 420l190-30 40 150-196 40ZM330 330l130-30 40 112-132 38Z"/>
-    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="20" d="M-20 250C220 190 380 260 640 222S1080 250 1420 180M700 780C660 600 730 420 690 240S640 60 660-20M-20 480C240 420 520 500 760 392S1180 380 1420 300"/>
-    <path stroke-width="10" d="M300-20C290 160 350 300 300 480S260 680 280 780M980-20C960 140 1010 260 980 400S1010 650 960 780M1220-20C1200 160 1260 330 1230 480S1260 700 1240 780M-20 90C200 60 420 110 680 90S1100 60 1420 90M-20 650C260 700 560 600 820 650S1240 620 1420 660M480-20C500 90 470 180 490 250M560 460C590 560 540 680 570 780"/></g>
-  </svg>
   <div class="hvCopy">
     <h1><span class="hvLead"><span>Temos</span> <strong>+1.000</strong></span> <span class="hvEnd">clínicas para cuidar do <span>seu pet.</span></span></h1>
   </div>
