@@ -682,7 +682,25 @@ input:not([type=checkbox]):not([type=radio]){text-overflow:ellipsis}input::place
 .lp-footer .lp-footer-legal{color:#566093;margin:0}.lp-footer .lp-footer-sign{margin:0;color:#1b7d85}
 @media (max-width:899px){.lp-footer .lp-footer-legal{text-wrap:balance}}
 .lp-footer nav{opacity:1}
-</style></head>
+</style><style id="hx-flutuante">
+/* Computador: valor e Contratar flutuando no centro de baixo, no lugar do botao do topo */
+@media (width>=900px){
+ .hx .hx-campo{position:fixed;left:50%;right:auto;bottom:22px;z-index:55;transform:translateX(-50%);width:auto;margin:0;
+  display:flex;align-items:center;justify-content:space-between;gap:36px;padding:11px 11px 11px 30px;border-radius:999px;
+  background:#fff;border:1px solid #e3e6ef;box-shadow:0 22px 44px -16px #0f1b6973,0 4px 12px #0f1b6914}
+ .hx .hx-valor{display:block;margin:0;text-align:left;color:var(--navy,#0f1b69);line-height:1;white-space:nowrap}
+ .hx .hx-valor small{display:block;font:500 14px/1.2 var(--f-body);margin-bottom:3px}
+ .hx .hx-valor b{display:block;font:700 28px/1 var(--f-display);letter-spacing:-.04em}
+ .hx .hx-valor i{font:600 15px/1 var(--f-body);letter-spacing:0;margin-left:3px}
+ .hx .hx-campo .hx-cta{height:56px;padding:0 32px;font-size:18px;box-shadow:inset 0 -3px #0f1b691f}
+ body:has(.hx-campo){padding-bottom:112px}
+}
+/* o flutuante fica sempre por cima da faixa azul, inclusive em telas baixas */
+.hx,.hx .hx-copy{z-index:auto!important}
+.hx .hx-stage{z-index:1}
+.hx .hx-copy>:not(.hx-campo){position:relative;z-index:2}
+</style>
+</head>
   <body>
     <div id="root"></div>
   <script>(()=>{let r=0;const run=()=>{r=0;const c=document.querySelector('.lp-cards');if(!c)return;
