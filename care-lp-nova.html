@@ -706,6 +706,15 @@ input:not([type=checkbox]):not([type=radio]){text-overflow:ellipsis}input::place
 .rh2-busca .rh2-gps:hover{background:#bfe9ec;text-decoration:none}
 .rh2-gps svg{flex:none;color:#0f1b69}
 .rh2-ok,.rh2-erro{margin-top:18px}
+@media (min-width:640px){.rh2-busca .rh2-gps{gap:6px;padding:0 16px 0 13px;font-size:14px}.rh2-gps svg{width:17px;height:17px}}
+@media (min-width:640px) and (hover:hover){
+.rh2-busca .rh2-gps{position:relative;width:50px;padding:0}
+.rh2-gps svg{width:21px;height:21px}
+.rh2-gps span{position:absolute;right:0;top:calc(100% + 14px);z-index:3;padding:9px 14px;border-radius:12px;background:#0f1b69;color:#fff;font-size:14px;line-height:1.2;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.rh2-gps span::after{content:"";position:absolute;bottom:100%;right:19px;border:6px solid transparent;border-bottom-color:#0f1b69}
+.rh2-gps:hover span,.rh2-gps:focus-visible span{opacity:1;visibility:visible;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.rh2-gps span{transition:none!important}}
 /* celular: so o icone, para o campo continuar legivel */
 @media (max-width:639px){.rh2-busca .rh2-gps{width:50px;padding:0}.rh2-gps span{display:none}.rh2-busca button[type=submit]{padding:0 18px}.rh2-busca input{padding:0 4px 0 16px;font-size:16px}}
 @media (max-width:359px){.rh2-acoes{gap:4px}.rh2-busca .rh2-gps{width:44px}.rh2-busca button[type=submit]{padding:0 13px;font-size:16px}.rh2-busca input{padding:0 0 0 12px;font-size:15px}}
